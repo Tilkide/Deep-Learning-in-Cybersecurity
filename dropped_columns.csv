@@ -1,0 +1,22 @@
+column,type,reason
+Flow ID,ID/leakage,"identifier (encodes IPs/ports/protocol) - memorizes hosts, not behaviour"
+Source IP,ID/leakage,identifier - ties flows to specific attacker/victim hosts (leakage)
+Source Port,ID/leakage,"port/identifier - ephemeral, session-specific"
+Destination IP,ID/leakage,identifier - ties flows to specific attacker/victim hosts (leakage)
+Destination Port,ID/leakage,service identifier - trivially separates attacks by target service (leakage)
+Timestamp,ID/leakage,"used only to build group keys for the split, then dropped"
+Bwd PSH Flags,constant,single value in whole dataset - no information
+Bwd URG Flags,constant,single value in whole dataset - no information
+Fwd Avg Bytes/Bulk,constant,single value in whole dataset - no information
+Fwd Avg Packets/Bulk,constant,single value in whole dataset - no information
+Fwd Avg Bulk Rate,constant,single value in whole dataset - no information
+Bwd Avg Bytes/Bulk,constant,single value in whole dataset - no information
+Bwd Avg Packets/Bulk,constant,single value in whole dataset - no information
+Bwd Avg Bulk Rate,constant,single value in whole dataset - no information
+Avg Bwd Segment Size,duplicate column,identical to another column: Bwd Packet Length Mean
+Avg Fwd Segment Size,duplicate column,identical to another column: Fwd Packet Length Mean
+CWE Flag Count,duplicate column,identical to another column: Fwd URG Flags
+Fwd Header Length.1,duplicate column,identical to another column: Fwd Header Length
+SYN Flag Count,duplicate column,identical to another column: Fwd PSH Flags
+Subflow Bwd Packets,duplicate column,identical to another column: Total Backward Packets
+Subflow Fwd Packets,duplicate column,identical to another column: Total Fwd Packets
